@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Técnico - Sistema ERP SENA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin: 40px 0 20px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .diagram-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .tech-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        .table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        .requirement-list li {
+            margin-bottom: 10px;
+        }
+        
+        .diagram {
+            font-family: monospace;
+            white-space: pre;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-cogs me-2"></i>Manual Técnico ERP
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#introduccion">Introducción</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#prerrequisitos">Prerrequisitos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#frameworks">Frameworks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#diagramas">Diagramas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#scripts">Scripts</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Manual Técnico</h1>
+            <h2 class="h3 mb-4">Sistema ERP - Gestión Empresarial</h2>
+            <p class="lead mb-4">Documentación completa para la instalación, configuración y mantenimiento del sistema ERP desarrollado para SENA</p>
+            <div class="row mt-5 justify-content-center">
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-code fa-3x mb-3"></i>
+                        <h5>Spring Boot</h5>
+                        <p>Backend robusto y escalable</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-database fa-3x mb-3"></i>
+                        <h5>MySQL</h5>
+                        <p>Base de datos relacional</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-shield-alt fa-3x mb-3"></i>
+                        <h5>Spring Security</h5>
+                        <p>Autenticación y autorización</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <i class="fas fa-mobile-alt fa-3x mb-3"></i>
+                        <h5>Responsive</h5>
+                        <p>Interfaz adaptable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Introducción -->
+        <section id="introduccion">
+            <h2 class="section-title">1. Introducción</h2>
+            <div class="card">
+                <div class="card-body">
+                    <p>Este manual técnico describe la arquitectura, componentes y procedimientos de instalación del Sistema ERP desarrollado para la gestión integral de procesos empresariales. El sistema está construido bajo el framework Spring Boot y utiliza una arquitectura en capas que separa claramente la lógica de negocio, la presentación y la persistencia de datos.</p>
+                    
+                    <h5 class="mt-4">Características Principales</h5>
+                    <ul>
+                        <li><strong>Gestión de Inventarios:</strong> Control completo de productos, categorías y stock</li>
+                        <li><strong>Módulo de Ventas:</strong> Procesamiento de ventas, facturación y reportes</li>
+                        <li><strong>Módulo de Compras:</strong> Registro de compras y gestión de proveedores</li>
+                        <li><strong>Módulo de Producción:</strong> Control de órdenes de producción y recetas</li>
+                        <li><strong>Gestión de Usuarios:</strong> Sistema de roles y permisos</li>
+                        <li><strong>Reportes y Analytics:</strong> Generación de reportes en tiempo real</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <span class="badge bg-primary me-2">Versión: 1.0</span>
+                        <span class="badge bg-success me-2">Estado: Estable</span>
+                        <span class="badge bg-info me-2">Spring Boot 3.0+</span>
+                        <span class="badge bg-warning me-2">Java 17+</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prerrequisitos -->
+        <section id="prerrequisitos">
+            <h2 class="section-title">2. Prerrequisitos de Instalación</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-server me-2"></i>Requisitos del Servidor</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="requirement-list">
+                                <li><strong>Sistema Operativo:</strong> Windows 10/11, Linux Ubuntu 18.04+, macOS 10.14+</li>
+                                <li><strong>Memoria RAM:</strong> 4 GB mínimo (8 GB recomendado)</li>
+                                <li><strong>Almacenamiento:</strong> 2 GB de espacio libre</li>
+                                <li><strong>Procesador:</strong> Dual Core 2.0 GHz o superior</li>
+                                <li><strong>Conexión a Internet:</strong> Para descarga de dependencias</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-download me-2"></i>Software Requerido</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="requirement-list">
+                                <li><strong>Java JDK:</strong> Versión 17 o superior</li>
+                                <li><strong>Base de Datos:</strong> MySQL Server 8.0+</li>
+                                <li><strong>Servidor de Aplicaciones:</strong> Apache Tomcat 9.0+ (embebido)</li>
+                                <li><strong>Gestor de Dependencias:</strong> Maven 3.6+</li>
+                                <li><strong>Navegador Web:</strong> Chrome 90+, Firefox 88+, Safari 14+</li>
+                                <li><strong>Git:</strong> Para clonar el repositorio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-terminal me-2"></i>Verificación de Instalaciones</h5>
+                </div>
+                <div class="card-body">
+                    <p>Antes de proceder con la instalación, verifique que tiene instaladas las versiones correctas ejecutando los siguientes comandos:</p>
+                    
+                    <div class="diagram-container">
+                        <pre><code># Verificar Java
+java -version
+
+# Verificar Maven
+mvn -version
+
+# Verificar MySQL
+mysql --version
+
+# Verificar Git
+git --version</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Frameworks y Estándares -->
+        <section id="frameworks">
+            <h2 class="section-title">3. Frameworks y Estándares</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-layer-group me-2"></i>Backend</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="tech-badge">Spring Boot 3.0+</span>
+                            <span class="tech-badge">Spring Security</span>
+                            <span class="tech-badge">Spring Data JPA</span>
+                            <span class="tech-badge">Spring MVC</span>
+                            <span class="tech-badge">JWT</span>
+                            <span class="tech-badge">Maven</span>
+                            
+                            <p class="mt-3">El backend está construido completamente con el ecosistema Spring, aprovechando las ventajas de la inversión de control (IoC) y la inyección de dependencias.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-desktop me-2"></i>Frontend</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="tech-badge">Thymeleaf</span>
+                            <span class="tech-badge">Bootstrap 5.0</span>
+                            <span class="tech-badge">JavaScript ES6+</span>
+                            <span class="tech-badge">jQuery 3.6+</span>
+                            <span class="tech-badge">HTML5</span>
+                            <span class="tech-badge">CSS3</span>
+                            
+                            <p class="mt-3">Interfaz de usuario moderna y responsive construida con Bootstrap y Thymeleaf para una experiencia de usuario consistente en todos los dispositivos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-database me-2"></i>Base de Datos</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="tech-badge">MySQL 8.0</span>
+                            <span class="tech-badge">JPA/Hibernate</span>
+                            <span class="tech-badge">JDBC</span>
+                            
+                            <p class="mt-3">Persistencia de datos mediante MySQL con JPA/Hibernate como ORM para mapeo objeto-relacional y gestión de transacciones.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Estándares Aplicados</h5>
+                        </div>
+                        <div class="card-body">
+                            <span class="tech-badge">RESTful API</span>
+                            <span class="tech-badge">MVC</span>
+                            <span class="tech-badge">JWT</span>
+                            <span class="tech-badge">Responsive Design</span>
+                            <span class="tech-badge">Semantic HTML</span>
+                            
+                            <p class="mt-3">Aplicación de estándares industry para garantizar interoperabilidad, seguridad y mantenibilidad del código.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagramas -->
+        <section id="diagramas">
+            <h2 class="section-title">4. Diagramas del Sistema</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-project-diagram me-2"></i>Diagrama de Casos de Uso</h5>
+                </div>
+                <div class="card-body">
+                    <div class="diagram-container">
+                        <div class="diagram">
+[Sistema ERP]
+    │
+    ├── <strong>Gestión de Usuarios</strong>
+    │   ├── Login
+    │   ├── Registrar Usuario
+    │   ├── Editar Perfil
+    │   └── Gestionar Roles
+    │
+    ├── <strong>Módulo de Inventarios</strong>
+    │   ├── Registrar Producto
+    │   ├── Actualizar Stock
+    │   ├── Consultar Inventario
+    │   ├── Categorizar Productos
+    │   └── Generar Reportes
+    │
+    ├── <strong>Módulo de Ventas</strong>
+    │   ├── Crear Venta
+    │   ├── Consultar Ventas
+    │   ├── Generar Factura
+    │   ├── Gestionar Clientes
+    │   └── Reportes de Ventas
+    │
+    ├── <strong>Módulo de Compras</strong>
+    │   ├── Registrar Compra
+    │   ├── Gestionar Proveedores
+    │   ├── Consultar Compras
+    │   ├── Aprobar Compras
+    │   └── Reportes de Compras
+    │
+    └── <strong>Módulo de Producción</strong>
+        ├── Registrar Orden Producción
+        ├── Gestionar Recetas
+        ├── Control Calidad
+        ├── Seguimiento Producción
+        └── Reportes Producción
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-sitemap me-2"></i>Modelo Entidad-Relación</h5>
+                </div>
+                <div class="card-body">
+                    <div class="diagram-container">
+                        <div class="diagram">
+[Usuario] (1) ---- (N) [Rol]
+    |
+    | (1) ---- (N) [Venta]
+    |           |
+    |           | (1) ---- (N) [DetalleVenta] ---- (N) ---- (1) [Producto]
+    |
+    | (1) ---- (N) [Compra]
+    |           |
+    |           | (1) ---- (N) [DetalleCompra] ---- (N) ---- (1) [Producto]
+    |
+    | (1) ---- (N) [OrdenProduccion]
+                |
+                | (1) ---- (N) [DetalleProduccion] ---- (N) ---- (1) [Producto]
+
+[Producto] (N) ---- (1) [Categoria]
+          (N) ---- (1) [Proveedor]
+
+[Cliente] (1) ---- (N) [Venta]
+                        </div>
+                    </div>
+                    
+                    <h6 class="mt-4">Tablas Principales</h6>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Tabla</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>usuarios</code></td>
+                                    <td>Almacena información de usuarios del sistema</td>
+                                </tr>
+                                <tr>
+                                    <td><code>roles</code></td>
+                                    <td>Catálogo de roles de usuario</td>
+                                </tr>
+                                <tr>
+                                    <td><code>productos</code></td>
+                                    <td>Catálogo de productos/inventario</td>
+                                </tr>
+                                <tr>
+                                    <td><code>categorias</code></td>
+                                    <td>Categorías de productos</td>
+                                </tr>
+                                <tr>
+                                    <td><code>ventas</code></td>
+                                    <td>Registro de ventas</td>
+                                </tr>
+                                <tr>
+                                    <td><code>detalle_venta</code></td>
+                                    <td>Detalle de productos por venta</td>
+                                </tr>
+                                <tr>
+                                    <td><code>compras</code></td>
+                                    <td>Registro de compras</td>
+                                </tr>
+                                <tr>
+                                    <td><code>detalle_compra</code></td>
+                                    <td>Detalle de productos por compra</td>
+                                </tr>
+                                <tr>
+                                    <td><code>proveedores</code></td>
+                                    <td>Información de proveedores</td>
+                                </tr>
+                                <tr>
+                                    <td><code>orden_produccion</code></td>
+                                    <td>Órdenes de producción</td>
+                                </tr>
+                                <tr>
+                                    <td><code>detalle_produccion</code></td>
+                                    <td>Detalle de producción</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-table me-2"></i>Diccionario de Datos - Ejemplo</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Tabla: <code>productos</code></h6>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Campo</th>
+                                    <th>Tipo</th>
+                                    <th>Longitud</th>
+                                    <th>Nulo</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>id</code></td>
+                                    <td>BIGINT</td>
+                                    <td>-</td>
+                                    <td>NO</td>
+                                    <td>ID único del producto (Autoincremental)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>nombre</code></td>
+                                    <td>VARCHAR</td>
+                                    <td>100</td>
+                                    <td>NO</td>
+                                    <td>Nombre del producto</td>
+                                </tr>
+                                <tr>
+                                    <td><code>descripcion</code></td>
+                                    <td>TEXT</td>
+                                    <td>-</td>
+                                    <td>SI</td>
+                                    <td>Descripción detallada del producto</td>
+                                </tr>
+                                <tr>
+                                    <td><code>precio</code></td>
+                                    <td>DECIMAL</td>
+                                    <td>10,2</td>
+                                    <td>NO</td>
+                                    <td>Precio de venta del producto</td>
+                                </tr>
+                                <tr>
+                                    <td><code>stock</code></td>
+                                    <td>INT</td>
+                                    <td>-</td>
+                                    <td>NO</td>
+                                    <td>Cantidad disponible en inventario</td>
+                                </tr>
+                                <tr>
+                                    <td><code>categoria_id</code></td>
+                                    <td>BIGINT</td>
+                                    <td>-</td>
+                                    <td>NO</td>
+                                    <td>FK a la tabla categorías</td>
+                                </tr>
+                                <tr>
+                                    <td><code>fecha_creacion</code></td>
+                                    <td>TIMESTAMP</td>
+                                    <td>-</td>
+                                    <td>NO</td>
+                                    <td>Fecha de creación del registro</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-network-wired me-2"></i>Diagrama de Componentes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="diagram-container text-center">
+                        <div class="diagram">
+    [Cliente Web] 
+          ⇅
+    [Spring Boot Application] 
+          ⇅
+    [Base de Datos MySQL]
+          │
+          ├── [Spring Security]
+          ├── [Controladores MVC]
+          ├── [Servicios de Negocio]
+          ├── [Repositorios JPA]
+          └── [Thymeleaf Templates]
+                        </div>
+                    </div>
+                    
+                    <h6 class="mt-4">Descripción de Componentes</h6>
+                    <ul>
+                        <li><strong>Controladores MVC:</strong> Gestionan las peticiones HTTP y envían respuestas</li>
+                        <li><strong>Servicios de Negocio:</strong> Contienen la lógica de negocio de cada módulo</li>
+                        <li><strong>Repositorios JPA:</strong> Manejan la persistencia y consultas a la base de datos</li>
+                        <li><strong>Spring Security:</strong> Gestiona autenticación y autorización</li>
+                        <li><strong>Thymeleaf:</strong> Renderiza las vistas HTML del frontend</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scripts de Instalación -->
+        <section id="scripts">
+            <h2 class="section-title">5. Scripts de Instalación</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-database me-2"></i>Script de Base de Datos (MySQL)</h5>
+                </div>
+                <div class="card-body">
+                    <pre><code>-- Crear base de datos
+CREATE DATABASE erp_sena CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Usar la base de datos
+USE erp_sena;
+
+-- Crear tabla de usuarios
+CREATE TABLE usuarios (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    activo BOOLEAN DEFAULT TRUE,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Crear tabla de roles
+CREATE TABLE roles (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL,
+    descripcion VARCHAR(255)
+);
+
+-- Crear tabla de productos
+CREATE TABLE productos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    precio DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    categoria_id BIGINT,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Crear tabla de categorías
+CREATE TABLE categorias (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT
+);
+
+-- Insertar datos básicos
+INSERT INTO roles (nombre, descripcion) VALUES 
+('ADMIN', 'Administrador del sistema'),
+('USUARIO', 'Usuario estándar del sistema');
+
+INSERT INTO usuarios (username, password, email, nombre) VALUES 
+('admin', '$2a$10$ABCDE...', 'admin@empresa.com', 'Administrador Principal');</code></pre>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Configuración de Aplicación</h5>
+                </div>
+                <div class="card-body">
+                    <p>Archivo: <code>src/main/resources/application.properties</code></p>
+                    <pre><code># Configuración de Base de Datos
+spring.datasource.url=jdbc:mysql://localhost:3306/erp_sena
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_contraseña
+
+# Configuración JPA/Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+spring.jpa.properties.hibernate.format_sql=true
+
+# Configuración del Servidor
+server.port=8080
+server.servlet.context-path=/erp
+
+# Configuración de Seguridad
+jwt.secret=miClaveSecretaParaJWTMuySeguraYDeAlMenos256Bits
+jwt.expiration=86400000
+
+# Configuración de Logging
+logging.level.com.empresa.erp=DEBUG
+logging.file.name=logs/erp-application.log</code></pre>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-terminal me-2"></i>Script de Compilación y Ejecución</h5>
+                </div>
+                <div class="card-body">
+                    <pre><code># Clonar el repositorio
+git clone https://github.com/fergmoon1/ERP_SENA_Final.git
+
+# Navegar al directorio
+cd ERP_SENA_Final
+
+# Compilar el proyecto
+mvn clean compile
+
+# Ejecutar tests (opcional)
+mvn test
+
+# Empaquetar la aplicación
+mvn package -DskipTests
+
+# Ejecutar la aplicación
+java -jar target/erp-sena-1.0.0.jar
+
+# O ejecutar con Maven directamente
+mvn spring-boot:run</code></pre>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Nota:</strong> Asegúrese de que MySQL esté ejecutándose antes de iniciar la aplicación. La aplicación estará disponible en <code>http://localhost:8080/erp</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Procedimiento de Instalación Paso a Paso</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li>Verificar que se cumplen todos los prerrequisitos</li>
+                        <li>Clonar el repositorio del proyecto</li>
+                        <li>Configurar la base de datos MySQL ejecutando el script proporcionado</li>
+                        <li>Modificar el archivo <code>application.properties</code> con las credenciales de la BD</li>
+                        <li>Compilar el proyecto con Maven</li>
+                        <li>Ejecutar la aplicación</li>
+                        <li>Acceder a la aplicación mediante un navegador web</li>
+                        <li>Iniciar sesión con las credenciales por defecto (admin/admin)</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fuentes -->
+        <section class="mt-5">
+            <h2 class="section-title">6. Fuentes Consultadas</h2>
+            <div class="card">
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Guía para la elaboración de manual técnico y de operaciones de los sistemas de información</strong> - Departamento Nacional de Planeación</li>
+                        <li><strong>Documentación Oficial Spring Boot:</strong> https://spring.io/projects/spring-boot</li>
+                        <li><strong>Documentación MySQL:</strong> https://dev.mysql.com/doc/</li>
+                        <li><strong>Bootstrap Documentation:</strong> https://getbootstrap.com/docs/5.0/</li>
+                        <li><strong>Thymeleaf Documentation:</strong> https://www.thymeleaf.org/documentation.html</li>
+                        <li><strong>Spring Security Documentation:</strong> https://spring.io/projects/spring-security</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-cogs me-2"></i>Manual Técnico ERP SENA</h5>
+                    <p>Documentación completa para el sistema de gestión empresarial desarrollado con Spring Boot.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://github.com/fergmoon1/ERP_SENA_Final.git" class="text-light">Repositorio GitHub</a></li>
+                        <li><a href="#introduccion" class="text-light">Introducción</a></li>
+                        <li><a href="#prerrequisitos" class="text-light">Prerrequisitos</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Tecnologías</h5>
+                    <ul class="list-unstyled">
+                        <li><span class="text-light">Spring Boot</span></li>
+                        <li><span class="text-light">MySQL</span></li>
+                        <li><span class="text-light">Bootstrap</span></li>
+                        <li><span class="text-light">Thymeleaf</span></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>&copy; 2023 Sistema ERP SENA. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to top button functionality
+        document.querySelector('.back-to-top').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+        
+        // Show/hide back to top button based on scroll position
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
